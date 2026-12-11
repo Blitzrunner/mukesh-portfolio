@@ -493,7 +493,7 @@ $("#cases").innerHTML=P.map(p=>`<section class="band case" id="${p.id}"><div cla
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* count-up for any figure: every number in the text animates, format kept */
 const countUp=el=>{const t=el.dataset.t||(el.dataset.t=el.textContent);if(RM||!/\d/.test(t))return;const t0=performance.now(),D=1100;
- const fr=now=>{const k=Math.min(1,(now-t0)/D),e=1-(1-k)**3;el.textContent=t.replace(/\d[\d,]*(\.\d+)?/g,m=>{const dec=(m.split(".")[1]||"").length,v=parseFloat(m.replace(/,/g,""))*e;return m.includes(",")?Math.round(v).toLocaleString("en-IN"):v.toFixed(dec)});if(k<1)requestAnimationFrame(fr);else el.textContent=t};requestAnimationFrame(fr)};
+ const fr=()=>{const k=Math.max(0,Math.min(1,(performance.now()-t0)/D)),e=1-(1-k)**3;el.textContent=t.replace(/\d[\d,]*(\.\d+)?/g,m=>{const dec=(m.split(".")[1]||"").length,v=parseFloat(m.replace(/,/g,""))*e;return m.includes(",")?Math.round(v).toLocaleString("en-IN"):v.toFixed(dec)});if(k<1)requestAnimationFrame(fr);else el.textContent=t};requestAnimationFrame(fr)};
 const stagger=(root,sel,step)=>root.querySelectorAll(sel).forEach((e,i)=>e.style.setProperty("--d",(i*step).toFixed(2)+"s"));
 const visible=new Set();
 const play=el=>{el.classList.remove("play");void el.offsetWidth;el.classList.add("play");
